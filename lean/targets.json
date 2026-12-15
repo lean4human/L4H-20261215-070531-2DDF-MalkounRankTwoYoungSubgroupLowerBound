@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ff13afe23b6f24f0689b6b76ca4c380fe3b7e50765cefec7056d69fbf76ec8fa",
-      "source": {
-        "revision": "97026ec82b179017041d8a7fc281abaa04f6c931",
-        "path": "README.md",
-        "sha256": "c8d849a1b4541dbe7ff1462f10fd87431165f4affa12f1699aa8fedbd67cee79",
-        "authors": [
-          "Joseph Malkoun"
-        ],
-        "locator": "Second paragraph of MathOverflow 456248, revision 8, after the uniform lower bound in the opening paragraph.",
-        "prior_credit": "Joseph Malkoun posed the restricted question in MathOverflow 456248."
-      },
       "reading": {
         "en": {
           "statement": "For each natural number \\(n\\), write \\([n]=\\{1,\\ldots,n\\}\\). Choose any two equivalence relations \\(r_1,r_2\\) on \\([n]\\) and let \\(G=\\{\\sigma\\in S_n:\\sigma(i)\\mathrel{r_1}i\\text{ for all }i\\}\\) and \\(K=\\{\\tau\\in S_n:\\tau(i)\\mathrel{r_2}i\\text{ for all }i\\}\\). For a complex Hermitian positive semidefinite matrix \\(H=(h_{ij})\\in M_n(\\mathbb C)\\), define\n\\[\nf_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^n h_{\\sigma(i),\\tau(i)}.\n\\]\nFor every \\(n,G,K\\), is there a real constant \\(c>0\\), depending only on \\(n,G,K\\), such that every such matrix \\(H\\) of rank exactly \\(2\\) satisfies\n\\[\n\\operatorname{Re} f_{G,K}(H)\\ \\ge c\\prod_{i=1}^n h_{ii}\\,?\n\\]",
@@ -35,7 +23,43 @@
           "title": "两个 Young 子群和秩二矩阵的交叉永久和下界",
           "value": "题面固定对子群与矩阵的限制，并明确同一个正下界常数必须适用于该范围内的所有矩阵。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n 为 0 或 1 时秩至多为 n，故可选 c=1。离散分划与单块分划分别给出平凡子群与整个对称群，两个分划也可相同。若某对角元为零，半正定性推出对应行列为零，每个置换乘积和对角积均为零。",
+        "correspondence": {
+          "conclusion": "对每个满足条件的矩阵，要求其双边交叉和的实部至少为该常数乘以对角元的乘积。",
+          "correspondence": "原式中的有限指标、块内置换和复矩阵可双向换标。换标保持复数矩阵元和秩，故保留每项乘积、全和及不等式。Hermitian 性使对角元等于其自身的共轭，取实部后得到同一个实数。Lean 的量词顺序保留原问题的常数选择。",
+          "definitions": "用 i ↦ i+1 将 Fin n 与 [n] 对应。在两个等价关系的商映射上分别取置换稳定子，得到各自逐块保持的整个 Young 子群。crossSum 对两个子群的元素做笛卡尔积求和，每项是所有指标上的矩阵元乘积。",
+          "hypotheses": "两个分划独立选取，复方阵满足 Hermitian、半正定和秩等于二。正实常数由大小和子群对确定。",
+          "reviewer": "site-review-KZgn_sLtnBW4ndzlJkVWEALhHGwPQ8ech5mxZjycmrk",
+          "scope": "覆盖原文第二段的数学特例，树出现在作者的动机中，另外列出的单边与严格正性问题各有自己的量词。主问题回包 L4H-20261211-194149-0AEF-MalkounPermutationSubgroupCrossSumLowerBound 的否证适用于任意置换子群题。该反例的两个七阶循环子群均超出本特例的子群范围。",
+          "source_statement": "MathOverflow 456248 第八版，2023 年 10 月 14 日（UTC），修订 GUID 382F6B28-9E4F-456B-9254-E0A041A674B5。题目回包的正文与第八版逐字一致。正文第二段先以 “I am interested in a more special case of the above” 承接第一段的统一正下界，再分别限定两个子群的形式和矩阵秩。https://mathoverflow.net/revisions/456248/8"
+        },
+        "dependencies": "冻结审核坐标的 revision 为 1，sourceRevision 为 97026ec82b179017041d8a7fc281abaa04f6c931。管理详情的 Lean 字符串逐字节等于 Target.lean，其 SHA-256 为 ff13afe23b6f24f0689b6b76ca4c380fe3b7e50765cefec7056d69fbf76ec8fa，与 targetDigest 一致。数学对应使用 Mathlib 的定义和标准有限维线性代数，由冻结源码静态核读。双语公式核对了解码原串和数学含义。",
+        "domains": "n 遍历 ℕ，r₁ 和 r₂ 遍历 Fin n 上的任意等价关系，H 遍历以同一 Fin n 同时为行列指标的复方阵，c 是实数。管理内容的中英题面都保留了这四类对象、等式秩条件及同一不等式。",
+        "evidence": {
+          "audit_sha256": "fe00c918c5886302bdf27b49ca9f1186f2a54177d29d66b9e7571d201772ccba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "abcba41fffe2f655bf74242eacf9511c4933578b5f86b4cc9ae1d6ca6b3c9d01"
+        },
+        "nonvacuity": "每个 n≥2 及每对子群都可使用 diag(1,1,0,…,0) 检验矩阵域非空。也可取 Gram 矩阵，前两列向量为 (1,0) 与 (i,1)，其余为 (1,0)。此时矩阵秩为二，所有对角元严格为正且有非实的非对角元。",
+        "preparer": "site-publication-97026ec82b179017041d8a7fc281abaa04f6c931",
+        "reviewer": "site-review-KZgn_sLtnBW4ndzlJkVWEALhHGwPQ8ech5mxZjycmrk",
+        "source_sha256": "c8d849a1b4541dbe7ff1462f10fd87431165f4affa12f1699aa8fedbd67cee79",
+        "target_digest": "ff13afe23b6f24f0689b6b76ca4c380fe3b7e50765cefec7056d69fbf76ec8fa"
+      },
+      "source": {
+        "authors": [
+          "Joseph Malkoun"
+        ],
+        "locator": "Second paragraph of MathOverflow 456248, revision 8, after the uniform lower bound in the opening paragraph.",
+        "path": "README.md",
+        "prior_credit": "Joseph Malkoun posed the restricted question in MathOverflow 456248.",
+        "revision": "97026ec82b179017041d8a7fc281abaa04f6c931",
+        "sha256": "c8d849a1b4541dbe7ff1462f10fd87431165f4affa12f1699aa8fedbd67cee79"
+      },
+      "state": "ready",
+      "target_digest": "ff13afe23b6f24f0689b6b76ca4c380fe3b7e50765cefec7056d69fbf76ec8fa"
     }
   }
 }

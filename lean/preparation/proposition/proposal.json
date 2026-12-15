@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number \\(n\\), write \\([n]=\\{1,\\ldots,n\\}\\). Choose any two equivalence relations \\(r_1,r_2\\) on \\([n]\\) and let \\(G=\\{\\sigma\\in S_n:\\sigma(i)\\mathrel{r_1}i\\text{ for all }i\\}\\) and \\(K=\\{\\tau\\in S_n:\\tau(i)\\mathrel{r_2}i\\text{ for all }i\\}\\).",
+      "id": "young-subgroups",
+      "lean_fragment": "noncomputable def MalkounRankTwoYoung.classPreserving {n : ℕ} (r : Setoid (Fin n)) :\n    Subgroup (Equiv.Perm (Fin n)) :=\n  (MulAction.stabilizer (DomMulAct (Equiv.Perm (Fin n))) (Quotient.mk r)).unop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a complex Hermitian positive semidefinite matrix \\(H=(h_{ij})\\in M_n(\\mathbb C)\\), define\n\\[\nf_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^n h_{\\sigma(i),\\tau(i)}.\n\\]\nFor every \\(n,G,K\\), is there a real constant \\(c>0\\), depending only on \\(n,G,K\\), such that every such matrix \\(H\\) of rank exactly \\(2\\) satisfies\n\\[\n\\operatorname{Re} f_{G,K}(H)\\ \\ge c\\prod_{i=1}^n h_{ii}\\,?\n\\]",
+      "id": "matrix-domain",
+      "lean_fragment": "∀ H : Matrix (Fin n) (Fin n) ℂ,\n        H.IsHermitian → H.PosSemidef → H.rank = 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a complex Hermitian positive semidefinite matrix \\(H=(h_{ij})\\in M_n(\\mathbb C)\\), define\n\\[\nf_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^n h_{\\sigma(i),\\tau(i)}.\n\\]",
+      "id": "cross-sum",
+      "lean_fragment": "noncomputable def MalkounRankTwoYoung.crossSum {n : ℕ} (G K : Subgroup (Equiv.Perm (Fin n)))\n    (H : Matrix (Fin n) (Fin n) ℂ) : ℂ := by\n  classical\n  exact ∑ σ : G, ∑ τ : K, ∏ i, H (σ.val i) (τ.val i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every \\(n,G,K\\), is there a real constant \\(c>0\\), depending only on \\(n,G,K\\), such that every such matrix \\(H\\) of rank exactly \\(2\\) satisfies\n\\[\n\\operatorname{Re} f_{G,K}(H)\\ \\ge c\\prod_{i=1}^n h_{ii}\\,?\n\\]",
+      "id": "uniform-constant",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (r₁ r₂ : Setoid (Fin n)),\n    ∃ c : ℝ, 0 < c ∧\n      ∀ H : Matrix (Fin n) (Fin n) ℂ,\n        H.IsHermitian → H.PosSemidef → H.rank = 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every \\(n,G,K\\), is there a real constant \\(c>0\\), depending only on \\(n,G,K\\), such that every such matrix \\(H\\) of rank exactly \\(2\\) satisfies\n\\[\n\\operatorname{Re} f_{G,K}(H)\\ \\ge c\\prod_{i=1}^n h_{ii}\\,?\n\\]",
+      "id": "real-lower-bound",
+      "lean_fragment": "c * (∏ i, (H i i).re) ≤\n            (MalkounRankTwoYoung.crossSum\n              (MalkounRankTwoYoung.classPreserving r₁)\n              (MalkounRankTwoYoung.classPreserving r₂) H).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-97026ec82b179017041d8a7fc281abaa04f6c931",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement represents each Young subgroup by its partition of the index set and makes the uniformity explicit. It chooses the positive real constant after the size and subgroup pair and before the rank-two matrix.",
+      "credit": "Joseph Malkoun posed the restricted question in the second paragraph of MathOverflow question 456248, revision 8, dated October 14, 2023. The question is adapted under CC BY-SA 4.0. https://mathoverflow.net/revisions/456248/8",
+      "motivation": "Malkoun encountered these two-sided sums in functions associated with trees on configuration spaces. The question asks whether a uniform positive multiple of the diagonal product bounds the real part of the sum from below for each pair of Young subgroups and all complex Hermitian positive semidefinite matrices of rank exactly two.",
+      "statement": "For each natural number \\(n\\), write \\([n]=\\{1,\\ldots,n\\}\\). Choose any two equivalence relations \\(r_1,r_2\\) on \\([n]\\) and let \\(G=\\{\\sigma\\in S_n:\\sigma(i)\\mathrel{r_1}i\\text{ for all }i\\}\\) and \\(K=\\{\\tau\\in S_n:\\tau(i)\\mathrel{r_2}i\\text{ for all }i\\}\\). For a complex Hermitian positive semidefinite matrix \\(H=(h_{ij})\\in M_n(\\mathbb C)\\), define\n\\[\nf_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^n h_{\\sigma(i),\\tau(i)}.\n\\]\nFor every \\(n,G,K\\), is there a real constant \\(c>0\\), depending only on \\(n,G,K\\), such that every such matrix \\(H\\) of rank exactly \\(2\\) satisfies\n\\[\n\\operatorname{Re} f_{G,K}(H)\\ \\ge c\\prod_{i=1}^n h_{ii}\\,?\n\\]",
+      "title": "Malkoun’s uniform lower-bound question for two Young subgroups and rank-two matrices"
+    },
+    "zh": {
+      "contribution": "形式陈述用指标集的分划表示每个 Young 子群，并明确常数的统一性。先固定矩阵大小及两个子群，再选取正常数，同一个常数适用于所有秩恰为二的复 Hermitian 半正定矩阵。",
+      "credit": "Joseph Malkoun 在 2023 年 10 月 14 日的 MathOverflow 第 456248 题第八版正文第二段提出这个受限问题。题面依 CC BY-SA 4.0 改编。https://mathoverflow.net/revisions/456248/8",
+      "motivation": "Malkoun 在研究点的配置空间上与树关联的函数时遇到了这种双边置换和。题目问，是否存在仅依赖矩阵大小和子群对的正常数，使所有秩恰为二的复 Hermitian 半正定矩阵都满足同一下界，即交叉和的实部至少等于该常数乘以对角元乘积。",
+      "statement": "对每个自然数 \\(n\\)，令 \\([n]=\\{1,\\dots,n\\}\\)。任选 \\([n]\\) 上两个等价关系 \\(r_1,r_2\\)，令 \\(G=\\{\\sigma\\in S_n:\\sigma(i)\\mathrel{r_1}i\\ \\text{对所有 }i\\}\\)，令 \\(K=\\{\\tau\\in S_n:\\tau(i)\\mathrel{r_2}i\\ \\text{对所有 }i\\}\\)。对于复 Hermitian 半正定矩阵 \\(H=(h_{ij})\\in M_n(\\mathbb C)\\)，定义\n\\[\nf_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^n h_{\\sigma(i),\\tau(i)}.\n\\]\n是否对每个 \\(n,G,K\\) 都存在一个仅依赖于 \\(n,G,K\\) 的实常数 \\(c>0\\)，使每个秩恰为 \\(2\\) 的这类矩阵 \\(H\\) 都满足\n\\[\n\\operatorname{Re} f_{G,K}(H)\\ \\ge c\\prod_{i=1}^n h_{ii}\\,?\n\\]",
+      "title": "两个 Young 子群和秩二矩阵的交叉永久和下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-070531-2DDF-MalkounRankTwoYoungSubgroupLowerBound",
+  "review_scope": {
+    "boundary_cases": "n 为 0 或 1 时秩至多为 n，故可选 c=1。离散分划与单块分划分别给出平凡子群与整个对称群，两个分划也可相同。若某对角元为零，半正定性推出对应行列为零，每个置换乘积和对角积均为零。",
+    "correspondence": {
+      "conclusion": "对每个满足条件的矩阵，要求其双边交叉和的实部至少为该常数乘以对角元的乘积。",
+      "correspondence": "原式中的有限指标、块内置换和复矩阵可双向换标。换标保持复数矩阵元和秩，故保留每项乘积、全和及不等式。Hermitian 性使对角元等于其自身的共轭，取实部后得到同一个实数。Lean 的量词顺序保留原问题的常数选择。",
+      "definitions": "用 i ↦ i+1 将 Fin n 与 [n] 对应。在两个等价关系的商映射上分别取置换稳定子，得到各自逐块保持的整个 Young 子群。crossSum 对两个子群的元素做笛卡尔积求和，每项是所有指标上的矩阵元乘积。",
+      "hypotheses": "两个分划独立选取，复方阵满足 Hermitian、半正定和秩等于二。正实常数由大小和子群对确定。",
+      "reviewer": "site-review-KZgn_sLtnBW4ndzlJkVWEALhHGwPQ8ech5mxZjycmrk",
+      "scope": "覆盖原文第二段的数学特例，树出现在作者的动机中，另外列出的单边与严格正性问题各有自己的量词。主问题回包 L4H-20261211-194149-0AEF-MalkounPermutationSubgroupCrossSumLowerBound 的否证适用于任意置换子群题。该反例的两个七阶循环子群均超出本特例的子群范围。",
+      "source_statement": "MathOverflow 456248 第八版，2023 年 10 月 14 日（UTC），修订 GUID 382F6B28-9E4F-456B-9254-E0A041A674B5。题目回包的正文与第八版逐字一致。正文第二段先以 “I am interested in a more special case of the above” 承接第一段的统一正下界，再分别限定两个子群的形式和矩阵秩。https://mathoverflow.net/revisions/456248/8"
+    },
+    "dependencies": "冻结审核坐标的 revision 为 1，sourceRevision 为 97026ec82b179017041d8a7fc281abaa04f6c931。管理详情的 Lean 字符串逐字节等于 Target.lean，其 SHA-256 为 ff13afe23b6f24f0689b6b76ca4c380fe3b7e50765cefec7056d69fbf76ec8fa，与 targetDigest 一致。数学对应使用 Mathlib 的定义和标准有限维线性代数，由冻结源码静态核读。双语公式核对了解码原串和数学含义。",
+    "domains": "n 遍历 ℕ，r₁ 和 r₂ 遍历 Fin n 上的任意等价关系，H 遍历以同一 Fin n 同时为行列指标的复方阵，c 是实数。管理内容的中英题面都保留了这四类对象、等式秩条件及同一不等式。",
+    "nonvacuity": "每个 n≥2 及每对子群都可使用 diag(1,1,0,…,0) 检验矩阵域非空。也可取 Gram 矩阵，前两列向量为 (1,0) 与 (i,1)，其余为 (1,0)。此时矩阵秩为二，所有对角元严格为正且有非实的非对角元。",
+    "preparer": "site-publication-97026ec82b179017041d8a7fc281abaa04f6c931",
+    "reviewer": "site-review-KZgn_sLtnBW4ndzlJkVWEALhHGwPQ8ech5mxZjycmrk",
+    "source_sha256": "c8d849a1b4541dbe7ff1462f10fd87431165f4affa12f1699aa8fedbd67cee79",
+    "target_digest": "ff13afe23b6f24f0689b6b76ca4c380fe3b7e50765cefec7056d69fbf76ec8fa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph Malkoun"
+    ],
+    "locator": "Second paragraph of MathOverflow 456248, revision 8, after the uniform lower bound in the opening paragraph.",
+    "path": "README.md",
+    "prior_credit": "Joseph Malkoun posed the restricted question in MathOverflow 456248.",
+    "revision": "97026ec82b179017041d8a7fc281abaa04f6c931",
+    "sha256": "c8d849a1b4541dbe7ff1462f10fd87431165f4affa12f1699aa8fedbd67cee79"
+  },
+  "source_digest": "c8d849a1b4541dbe7ff1462f10fd87431165f4affa12f1699aa8fedbd67cee79",
+  "sources": {
+    "README.md": {
+      "sha256": "c8d849a1b4541dbe7ff1462f10fd87431165f4affa12f1699aa8fedbd67cee79"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\n\n/-- All permutations that preserve every class of the given equivalence relation. -/\nnoncomputable def MalkounRankTwoYoung.classPreserving {n : ℕ} (r : Setoid (Fin n)) :\n    Subgroup (Equiv.Perm (Fin n)) :=\n  (MulAction.stabilizer (DomMulAct (Equiv.Perm (Fin n))) (Quotient.mk r)).unop\n\n/-- The unnormalized cross-sum over two permutation subgroups. -/\nnoncomputable def MalkounRankTwoYoung.crossSum {n : ℕ} (G K : Subgroup (Equiv.Perm (Fin n)))\n    (H : Matrix (Fin n) (Fin n) ℂ) : ℂ := by\n  classical\n  exact ∑ σ : G, ∑ τ : K, ∏ i, H (σ.val i) (τ.val i)\n\n\n/-- The rank-two Young subgroup case of MathOverflow question 456248. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (r₁ r₂ : Setoid (Fin n)),\n    ∃ c : ℝ, 0 < c ∧\n      ∀ H : Matrix (Fin n) (Fin n) ℂ,\n        H.IsHermitian → H.PosSemidef → H.rank = 2 →\n          c * (∏ i, (H i i).re) ≤\n            (MalkounRankTwoYoung.crossSum\n              (MalkounRankTwoYoung.classPreserving r₁)\n              (MalkounRankTwoYoung.classPreserving r₂) H).re\n",
+    "state": "preparing",
+    "target_digest": "ff13afe23b6f24f0689b6b76ca4c380fe3b7e50765cefec7056d69fbf76ec8fa"
+  },
+  "target_id": "proposition"
+}
