@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "按原文仅列出部分不交子集时，将余下的点补为单点块。单点因子固定自身。离散分划、单块分划和两个相同分划均可取。空集上只有空分划和恒等置换。",
+      "clause": "young-subgroups",
+      "conclusion": "1. 把属于稳定子的置换限制到各块，得到各块的置换。2. 对任意一族块内置换，在不交块上拼接得到唯一整体置换，仍固定 q。3. 这两个构造互逆，故子群正是原文的各块对称群直积。",
+      "definitions": "1. 对给定 r 写 q(i)=Quotient.mk r i。2. DomMulAct 对 q 的作用是用置换预复合。3. 稳定子条件展开为 q ∘ σ = q，取函数在 i 处的值给出 q(σ(i))=q(i)，等价于 σ(i) ~ᵣ i。4. unop 将这个稳定子转回普通置换群中的子群。",
+      "dependencies": "Fin n 与 [n] 的双射、商类相等的判据、函数外延性、DomMulAct 的预复合作用和 MulAction.stabilizer 的定义。",
+      "hypotheses": "每个 r 的等价类构成两两不交的分划。同一置换属于这个子群恰当且仅当它将每块送入自身。由置换在有限块上的单射性，这就等价于它逐块映满。",
+      "nonvacuity": "例如在 [4] 取 r₁ 的块为 {1,3}、{2,4}，取 r₂ 的块为 {1,2}、{3,4}。前者得到作者举例的四元 Young 子群，后者的两块与前者交叉，两组均可同时代入。",
+      "quantifiers": "1. 固定 n 后分别令 r₁、r₂ 遍历 Fin n 上的等价关系。2. 目标在外层同时全称量化二者。3. 用 i ↦ i+1 把每个等价类搬到源文 [n]，两个分划的选择互相独立。",
+      "scope_and_credit": "这是 Malkoun 第八版第二段同时施加于 G 和 K 的条件。任意允许的子群由它的轨道分划恢复，因为一个块的全对称群在该块上传递。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n<2 时没有满足秩等式的矩阵。n≥2 时允许秩二且对角元为零的情形。秩零、秩一和秩大于二都无法满足该等式。",
+      "clause": "matrix-domain",
+      "conclusion": "沿换标及其逆变换，源文允许的 H 与 Lean 中满足这三个前提的 H 对应。每个方向都保持二次型的非负性与复线性秩。",
+      "definitions": "1. 分别以 i ↦ i+1 给行和列换标，得到复 n×n 矩阵。2. IsHermitian 表示 H*=H。3. PosSemidef 表示复 Hermitian 半正定，即每个复列向量的二次型 v*Hv 均为非负实数。4. 矩阵秩是复线性映射像的维数，换标对应置换基，因此保持秩。",
+      "dependencies": "Matrix.IsHermitian、Matrix.PosSemidef、Matrix.rank，复共轭转置及换基保持秩。",
+      "hypotheses": "第一段提供 Hermitian 和半正定两个条件。第二段的 “H has rank 2” 对应 H.rank = 2。平方大小和复系数已经由 H 的类型给定。",
+      "nonvacuity": "复 Gram 矩阵可取 n 列，前两列为 (1,0) 和 (i,1)，其余同第一列。列向量张成 ℂ²，且 Gram 矩阵与列矩阵具有相同核，所以恰为秩二。该例的第二个对角元为 2，其余为 1。",
+      "quantifiers": "固定 n、子群对和 c 后，H 遍历所有 Matrix (Fin n) (Fin n) ℂ。三个蕴涵逐一接收 Hermitian、半正定和秩等于二的证明，在逻辑上等价于以这三个条件的合取作前提。",
+      "scope_and_credit": "矩阵范围继承 Malkoun 第一段的复 Hermitian 半正定域，秩等式来自第八版第二段。管理详情的中英译文均明确秩恰为二。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若一组平凡，对该组的求和只有恒等置换项。定义在 n=0 时空积为 1，两组各有一个元素，整个和为 1。完整目标在 n=0 时因秩条件真空成立。",
+      "clause": "cross-sum",
+      "conclusion": "i ↦ i+1 给每个乘积的因子换标，逐块置换对应给求和项换标。有限笛卡尔积上的和等于同一集合上的迭代求和，故公式与源文 f_{G,K}(H) 相等。每项权重为一。",
+      "definitions": "1. σ.val i 和 τ.val i 分别取两置换在同一个指标 i 上的像。2. 读取 H 的第一个像所在的行和第二个像所在的列。3. 先在 ℂ 内取乘积，再在 ℂ 内取两重和。",
+      "dependencies": "有限子群的子类型枚举、有限和的笛卡尔积分解及有限乘积在双射下不变。",
+      "hypotheses": "两个有限子群使用同一指标集。crossSum 定义本身只需要复方阵及这两个子群。Hermitian、半正定和秩二条件在外层目标中施加。",
+      "nonvacuity": "n=2 且 H=I₂ 时，G=K=S₂ 给出两个满足 σ=τ 的配对各贡献 1，交叉和为 2。G 平凡、K=S₂ 时只有恒等配对贡献 1。",
+      "quantifiers": "外层遍历 σ∈G，内层对每个 σ 遍历 τ∈K，每个 (σ,τ) 的乘积遍历全体 Fin n。子群类型的元素各有唯一底层置换，因此每一对恰计一次。",
+      "scope_and_credit": "Malkoun 第一段定义了未归一化的双边和。第八版第二段继承该定义，只限定传入的两个子群及矩阵范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 n<2，可用 c=1，因为任何 H 的秩都小于二。若 n≥2，存在受约束的 H，且对每个这样的 H 都要求同一常数。",
+      "clause": "uniform-constant",
+      "conclusion": "原式的常数可直接用于对应分划。Lean 方向则从所给 Young 子群的轨道恢复分划并取其常数。这两步将“仅依赖 n、G、K”在两个表述间双向转移。",
+      "definitions": "先将 r₁、r₂ 映到 G、K。给定相应全块内置换群后，可由各自轨道取回其分划。因此按分划选择常数与按子群对选择常数等价。",
+      "dependencies": "正实数的严格不等式、外层全称和存在量词的顺序，以及 Young 子群与其轨道分划的对应。",
+      "hypotheses": "c 的正性是对每组 n、r₁、r₂ 都要满足的独立条件。对 H 的三个条件约束随后全称量化的不等式。",
+      "nonvacuity": "n=2 且 G=K 为平凡子群时，交叉和就是对角积。H=I₂ 时迫使 c≤1，同时 c=1 对该子群对可用。",
+      "quantifiers": "1. 先对 n 与 r₁、r₂ 全称量化。2. 然后存在实数 c，使 0<c。3. 同一个 c 随后用于每个 H，且每次 H 满足三个矩阵前提即须给出不等式。",
+      "scope_and_credit": "依照 Malkoun 第一段写出的 c(n,G,K) 承接常数范围。反驳该目标时需固定一个允许的 n 和两个 Young 子群，再对任意 c>0 给出允许的违例矩阵，矩阵可依赖于 c。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有零对角元时，由 2×2 主子矩阵的半正定性得 |hᵢⱼ|²≤hᵢᵢhⱼⱼ，故第 i 行全为零。对每个 σ，指标 σ(i) 随 i 遍历全体行，每个乘积都含该零行的因子。两边均为零。",
+      "clause": "real-lower-bound",
+      "conclusion": "1. 每个 hᵢᵢ 等于把 Re(hᵢᵢ) 嵌回 ℂ。2. 嵌入 ℝ→ℂ 保持乘法，故实数对角积正好表示原文对角积。3. Lean 的 c∏ᵢ Re(hᵢᵢ) ≤ Re(f_{G,K}(H)) 与原文 ≥ 的两边及方向一致。",
+      "definitions": "Lean 右侧是 crossSum 的复数实部。左侧取每个 H(i,i) 的实部再在 ℝ 内相乘，最后乘以 c。",
+      "dependencies": "Hermitian 对角元实性、实数到复数的乘法嵌入、半正定主子矩阵性质及 crossSum 在换标下的逐项恒等。",
+      "hypotheses": "Hermitian 给出 hᵢᵢ = conjugate(hᵢᵢ)，故虚部为零。半正定还给出 hᵢᵢ≥0，可在第 i 个标准基向量上检验。秩等式用于限定矩阵域。",
+      "nonvacuity": "n=2，取 H 为单位矩阵且 G=K=S₂，则交叉和实部为 2、对角积为 1。目标对这个输入实质上要求 c≤2。",
+      "quantifiers": "每个满足矩阵前提的 H 都用固定的 c。两侧乘积都沿全体指标取值，交叉和则固定使用 r₁ 和 r₂ 指定的两个群。",
+      "scope_and_credit": "保留 Malkoun 第一段的弱不等式与不分母化的对角积。主问题回包中的七阶循环反例即使可用秩二的 Gram 矩阵，其两个群仍超出第二段的子群范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "abcba41fffe2f655bf74242eacf9511c4933578b5f86b4cc9ae1d6ca6b3c9d01",
+  "repository": "lean4human/L4H-20261215-070531-2DDF-MalkounRankTwoYoungSubgroupLowerBound",
+  "reviewer_operation": "site-review-KZgn_sLtnBW4ndzlJkVWEALhHGwPQ8ech5mxZjycmrk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第八版正文第一段定义 f_{G,K}(H) 并问是否存在仅依赖 n、G、K 的正 c。第二段说两个子群 “are each products of symmetric groups on disjoint subsets” 且 “H has rank 2”。每组内部未列出的指标可补成单点块，补块只贡献平凡因子。反过来任何分划都由两两不交的块组成，其完整块内对称群的乘积就是源文允许的子群。两个分划可独立选择，并可在共同指标集上交叉。Hermitian 和半正定、双重求和、实部及对角积都继承自第一段。对每个子群对，维持原量词 ∃c>0 ∀H；因此证明目标会给出所问的下界，否证则给出某个固定允许的 n 与子群对，且每个 c>0 都有允许的 H 使不等式严格反向。管理详情登记 Joseph Malkoun 为提出者，定位到第八版正文第二段，并以 CC BY-SA 4.0 改编及 open-question 分类。本席所读的原文和回包支持该登记。主问题归档的反例矩阵是有两行的 V 的 Gram 矩阵。V 的第一、第五列 (1,2) 与 (1,0) 线性独立，且 Gram 矩阵与 V 的核相同，故矩阵恰为秩二。两个反例子群各由一个七循环生成，各为传递且阶为七。传递的 Young 子群必须是单块对应的 S₇，其阶为 5040。主问题回包的已否证状态和 prior-solution 引文只对应无子群限制的目标。https://mathoverflow.net/revisions/456248/8",
+  "source_digest": "c8d849a1b4541dbe7ff1462f10fd87431165f4affa12f1699aa8fedbd67cee79",
+  "target_id": "proposition"
+}
