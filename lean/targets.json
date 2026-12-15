@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-070531-2DDF-MalkounRankTwoYoungSubgroupLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ff13afe23b6f24f0689b6b76ca4c380fe3b7e50765cefec7056d69fbf76ec8fa",
+      "source": {
+        "revision": "97026ec82b179017041d8a7fc281abaa04f6c931",
+        "path": "README.md",
+        "sha256": "c8d849a1b4541dbe7ff1462f10fd87431165f4affa12f1699aa8fedbd67cee79",
+        "authors": [
+          "Joseph Malkoun"
+        ],
+        "locator": "Second paragraph of MathOverflow 456248, revision 8, after the uniform lower bound in the opening paragraph.",
+        "prior_credit": "Joseph Malkoun posed the restricted question in MathOverflow 456248."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each natural number \\(n\\), write \\([n]=\\{1,\\ldots,n\\}\\). Choose any two equivalence relations \\(r_1,r_2\\) on \\([n]\\) and let \\(G=\\{\\sigma\\in S_n:\\sigma(i)\\mathrel{r_1}i\\text{ for all }i\\}\\) and \\(K=\\{\\tau\\in S_n:\\tau(i)\\mathrel{r_2}i\\text{ for all }i\\}\\). For a complex Hermitian positive semidefinite matrix \\(H=(h_{ij})\\in M_n(\\mathbb C)\\), define\n\\[\nf_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^n h_{\\sigma(i),\\tau(i)}.\n\\]\nFor every \\(n,G,K\\), is there a real constant \\(c>0\\), depending only on \\(n,G,K\\), such that every such matrix \\(H\\) of rank exactly \\(2\\) satisfies\n\\[\n\\operatorname{Re} f_{G,K}(H)\\ \\ge c\\prod_{i=1}^n h_{ii}\\,?\n\\]",
+          "title": "Malkoun’s uniform lower-bound question for two Young subgroups and rank-two matrices",
+          "value": "The statement fixes the restricted matrix and subgroup domain and requires a constant uniform over all matrices in that domain."
+        },
+        "zh": {
+          "statement": "对每个自然数 \\(n\\)，令 \\([n]=\\{1,\\dots,n\\}\\)。任选 \\([n]\\) 上两个等价关系 \\(r_1,r_2\\)，令 \\(G=\\{\\sigma\\in S_n:\\sigma(i)\\mathrel{r_1}i\\ \\text{对所有 }i\\}\\)，令 \\(K=\\{\\tau\\in S_n:\\tau(i)\\mathrel{r_2}i\\ \\text{对所有 }i\\}\\)。对于复 Hermitian 半正定矩阵 \\(H=(h_{ij})\\in M_n(\\mathbb C)\\)，定义\n\\[\nf_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^n h_{\\sigma(i),\\tau(i)}.\n\\]\n是否对每个 \\(n,G,K\\) 都存在一个仅依赖于 \\(n,G,K\\) 的实常数 \\(c>0\\)，使每个秩恰为 \\(2\\) 的这类矩阵 \\(H\\) 都满足\n\\[\n\\operatorname{Re} f_{G,K}(H)\\ \\ge c\\prod_{i=1}^n h_{ii}\\,?\n\\]",
+          "title": "两个 Young 子群和秩二矩阵的交叉永久和下界",
+          "value": "题面固定对子群与矩阵的限制，并明确同一个正下界常数必须适用于该范围内的所有矩阵。"
+        }
+      }
+    }
+  }
 }
